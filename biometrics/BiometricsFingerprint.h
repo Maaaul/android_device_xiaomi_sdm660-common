@@ -6,6 +6,8 @@
 
 #pragma once
 
+#include <mutex>
+
 #include <log/log.h>
 #include <android/log.h>
 #include <hardware/hardware.h>
