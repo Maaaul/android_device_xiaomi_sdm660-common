@@ -15,9 +15,6 @@
 # Device nodes
 /dev/stune(/.*)?	                                                                                                           u:object_r:cgroup:s0
 
-# Executables
-/vendor/bin/sh                                                                                                                    u:object_r:vendor_shell_exec:s0
-
 # Fingerprint
 /data/gf_data(/.*)?                                                                                                               u:object_r:fingerprintd_data_file:s0
 /data/gf_data/auth_ratio_database.db                                                                                              u:object_r:fingerprintd_data_file:s0
