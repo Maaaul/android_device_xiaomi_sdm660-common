@@ -132,6 +132,16 @@
       "ResetOnInit": true
     },
     {
+      "Name": "UclampDex2oatMax",
+      "Path": "/dev/cpuctl/dex2oat/cpu.uclamp.max",
+      "Values": [
+        "60",
+        "max"
+      ],
+      "DefaultIndex": 1,
+      "ResetOnInit": true
+    },
+    {
       "Name": "PowerHALMainState",
       "Path": "vendor.powerhal.state",
       "Values": [
@@ -268,6 +278,12 @@
       "Node": "UClampTopAppBoost",
       "Duration": 6000,
       "Value": "65"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "UclampDex2oatMax",
+      "Duration": 6000,
+      "Value": "60"
     },
     {
       "PowerHint": "EXPENSIVE_RENDERING",
