@@ -16,6 +16,11 @@
          As of Honeycomb, blurring is not supported anymore. -->
     <bool name="config_sf_slowBlur">true</bool>
 
+    <!-- Maximum number of cached processes. The AOSP default of 1024
+         never acts as a limit on 3/4/6GB RAM variants and lets the
+         cached working set grow until zram is full on long uptime. -->
+    <integer name="config_customizedMaxCachedProcesses">48</integer>
+
     <!-- Enables or disables haptic effect when the text insertion/selection handle is moved
          manually by the user. Off by default, since the expected haptic feedback may not be
          available on some devices. -->
