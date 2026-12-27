@@ -56,6 +56,7 @@ on post-fs-data
 service vendor.fps_hal /vendor/bin/hw/android.hardware.biometrics.fingerprint@2.1-service.xiaomi_sdm660
     interface android.hardware.biometrics.fingerprint@2.1::IBiometricsFingerprint default
     class late_start
+    disabled
     user system
     group system uhid input
     task_profiles ServiceCapacityLow

@@ -219,7 +219,7 @@ on boot
     setprop vendor.usb.rmnet.inst.name "rmnet"
     setprop vendor.usb.dpl.inst.name "dpl"
     setprop vendor.usb.qdss.inst.name "qdss"
-    setprop vendor.usb.controller a800000.dwc3
+    setprop vendor.usb.controller a800000.usb
     write /sys/module/usb_f_qcrndis/parameters/rndis_dl_max_xfer_size 15916
 
     # Touchpanel
@@ -240,6 +240,7 @@ on property:vendor.usb.controller=*
 #Peripheral manager
 service vendor.per_mgr /system/vendor/bin/pm-service
     class core
+    disabled
     user system
     group system
     ioprio rt 4
@@ -493,7 +494,8 @@ on property:init.svc.surfaceflinger=stopped
     stop ppd
 
 on property:init.svc.surfaceflinger=running
-    start ppd
+    # Mainline DRM: CAF ppd (mm-pp-dpps) crash-loops, keep it stopped
+    stop ppd
 
 on property:init.svc.surfaceflinger=restarting
     stop ppd
@@ -502,7 +504,8 @@ on property:init.svc.zygote=stopped
     stop ppd
 
 on property:init.svc.zygote=running
-    start ppd
+    # Mainline DRM: CAF ppd (mm-pp-dpps) crash-loops, keep it stopped
+    stop ppd
 
 on property:init.svc.zygote=restarting
     stop ppd
@@ -510,7 +513,7 @@ on property:init.svc.zygote=restarting
 on charger
     start qcom-post-boot
     start vendor.hvdcp_opti
-    setprop vendor.usb.controller a800000.dwc3
+    setprop vendor.usb.controller a800000.usb
     start vendor.power_off_alarm
 
 service vendor.hvdcp_opti /vendor/bin/hvdcp_opti
@@ -551,9 +554,9 @@ on property:sys.boot_completed=1
     # Setup final cpuset
     write /dev/cpuset/top-app/cpus 0-7
     write /dev/cpuset/foreground/cpus 0-7
-    write /dev/cpuset/background/cpus 0-3
-    write /dev/cpuset/system-background/cpus 0-3
-    write /dev/cpuset/restricted/cpus 0-3
+    write /dev/cpuset/background/cpus 4-7
+    write /dev/cpuset/system-background/cpus 4-7
+    write /dev/cpuset/restricted/cpus 4-7
 
 # MIUI camera flag
 on property:sys.camera.miui.apk=*
