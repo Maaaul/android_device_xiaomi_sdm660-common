@@ -117,9 +117,9 @@ persist.vendor.data.mode=concurrent
 ro.vendor.use_data_netmgrd=true
 
 # Dex2oat
-dalvik.vm.dex2oat-cpu-set=4,5,6,7
+dalvik.vm.dex2oat-cpu-set=0,1,2,3
 dalvik.vm.dex2oat-threads=4
-dalvik.vm.image-dex2oat-cpu-set=4,5,6,7
+dalvik.vm.image-dex2oat-cpu-set=0,1,2,3
 dalvik.vm.image-dex2oat-threads=4
 
 # DPM
@@ -129,11 +129,12 @@ persist.vendor.dpmhalservice.enable=1
 drm.service.enabled=true
 
 # Display
-debug.gralloc.enable_fb_ubwc=1
+vendor.minigbm.avoid_ubwc=true
+vendor.mesa.fd.mesa.debug=sysmem,noblit
 debug.sdm.support_writeback=0
 debug.sf.treat_170m_as_sRGB=1
 debug.renderengine.blur_algorithm=kawase2
-debug.sf.predict_hwc_composition_strategy=0
+debug.sf.predict_hwc_composition_strategy=1
 debug.sf.layer_caching_active_layer_timeout_ms=1000
 dev.pm.dyn_samplingrate=1
 ro.vendor.display.cabl=2
@@ -142,7 +143,6 @@ vendor.display.disable_skip_validate=1
 vendor.display.enable_default_color_mode=0
 vendor.display.idle_time=32767
 vendor.gralloc.disable_ahardware_buffer=1
-vendor.gralloc.enable_fb_ubwc=1
 video.disable.ubwc=1
 vendor.video.disable.ubwc=1
 debug.sf.auto_latch_unsignaled=0
@@ -157,12 +157,12 @@ ro.fastbootd.available=true
 ro.vendor.qti.va_aosp.support=1
 
 # Graphics
-ro.hardware.egl=adreno
-ro.hardware.vulkan=adreno
+ro.hardware.egl=mesa
+ro.hardware.vulkan=swiftshader
 vendor.opengles.version=196610
 debug.hwui.use_hint_manager=true
 debug.hwui.target_cpu_time_percent=30
-debug.sf.enable_gl_backpressure=0
+debug.sf.enable_gl_backpressure=1
 
 # Media
 vidc.enc.dcvs.extra-buff-count=2
@@ -219,7 +219,6 @@ ro.vendor.sensors.pmd=true
 ro.vendor.sensors.sta_detect=true
 
 # Set system properties identifying the chipset
-ro.soc.manufacturer=QTI
 ro.soc.model=SDM660
 
 # SSR

@@ -11,6 +11,21 @@ COMMON_PATH := device/xiaomi/sdm660-common
 PRODUCT_USES_QCOM_HARDWARE := true
 PRODUCT_BOARD_PLATFORM := sdm660
 TARGET_BOARD_PLATFORM := sdm660
+# Mainline hybrid (kernel 6.12): graphics via Lineage mainline-common
+TARGET_QCOM_SOC := sdm660
+TARGET_QCOM_SOC_FAMILY := sdm660
+TARGET_INITIAL_BRINGUP := true
+MAINLINE_COMMON_PATH := device/mainline/common
+MAINLINE_QCOM_COMMON_PATH := device/mainline/qcom-common
+MAINLINE_QCOM_COMMON_SOC_PATH := device/mainline/qcom-common/soc/sdm660
+TARGET_GRAPHICS := mesa
+TARGET_GRAPHICS_EGL := mesa
+TARGET_GRAPHICS_VULKAN := swiftshader
+TARGET_GRAPHICS_ALLOCATOR_HAL := minigbm-upstream
+TARGET_GRAPHICS_COMPOSER_HAL := drm_hwcomposer
+TARGET_MINIGBM_PLATFORM := msm
+include device/mainline/qcom-common/BoardConfigMainlineQcomCommon.mk
+TARGET_BOARD_PLATFORM := sdm660
 TARGET_ENFORCES_QSSI := true
 
 # A/B
@@ -101,30 +116,28 @@ DEVICE_MATRIX_FILE += hardware/qcom-caf/common/compatibility_matrix.xml
 HWUI_COMPILE_FOR_PERF := true
 
 # Kernel
-BOARD_KERNEL_CMDLINE := androidboot.hardware=qcom user_debug=31 msm_rtb.filter=0x37 ehci-hcd.park=3 lpm_levels.sleep_disabled=1 service_locator.enable=1 androidboot.configfs=true androidboot.usbcontroller=a800000.dwc3
+BOARD_KERNEL_CMDLINE := androidboot.hardware=qcom androidboot.configfs=true androidboot.usbcontroller=a800000.usb androidboot.selinux=permissive loglevel=3 firmware_class.path=/vendor/firmware/,/odm/firmware/qcom/sdm660/xiaomi/lavender/
 BOARD_KERNEL_CMDLINE += loop.max_part=7
 BOARD_KERNEL_CMDLINE += printk.devkmsg=on
 BOARD_KERNEL_CMDLINE += usbcore.autosuspend=7
 BOARD_KERNEL_CMDLINE += kpti=off
 BOARD_KERNEL_CMDLINE += androidboot.init_fatal_reboot_target=recovery
-BOARD_BOOT_HEADER_VERSION := 2
+BOARD_BOOT_HEADER_VERSION := 0
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
-BOARD_INCLUDE_DTB_IN_BOOTIMG := true
+# DTB appended to prebuilt kernel (header v0 recipe)
 BOARD_KERNEL_CMDLINE += androidboot.boot_devices=soc/c0c4000.sdhci
 BOARD_KERNEL_BASE := 0x00000000
 BOARD_KERNEL_PAGESIZE := 4096
 BOARD_KERNEL_IMAGE_NAME := Image.gz-dtb
 TARGET_KERNEL_ARCH := arm64
 TARGET_KERNEL_HEADER_ARCH := arm64
-TARGET_KERNEL_VERSION := 4.19
-TARGET_KERNEL_SOURCE := kernel/xiaomi/sdm660
-TARGET_COMPILE_WITH_MSM_KERNEL := true
+TARGET_KERNEL_VERSION := 6.12
+TARGET_FORCE_PREBUILT_KERNEL := true
+TARGET_PREBUILT_KERNEL := device/xiaomi/sdm660-common/prebuilt/Image.gz-dtb
 BOARD_RAMDISK_USE_LZ4 := true
 
 # Kernel
-TARGET_KERNEL_CONFIG := vendor/xiaomi/sdm660_defconfig
-TARGET_KERNEL_NO_GCC := true
-TARGET_KERNEL_CLANG_VERSION := r596125
+# Kernel 6.12 ACK v21 prebuilt; lavender_defconfig in kernel repo
 
 # Enable stats logging in LMKD
 TARGET_LMKD_STATS_LOG := false
@@ -257,10 +270,6 @@ BOARD_WPA_SUPPLICANT_PRIVATE_LIB := lib_driver_cmd_$(BOARD_WLAN_DEVICE)
 BOARD_WPA_SUPPLICANT_PRIVATE_LIB_EVENT := "ON"
 QC_WIFI_HIDL_FEATURE_DUAL_AP := true
 TARGET_HAS_BROKEN_WLAN_SET_INTERFACE := true
-WIFI_DRIVER_DEFAULT := qca_cld3
-WIFI_DRIVER_STATE_CTRL_PARAM := "/dev/wlan"
-WIFI_DRIVER_STATE_OFF := "OFF"
-WIFI_DRIVER_STATE_ON := "ON"
 WIFI_HIDL_FEATURE_DUAL_INTERFACE := true
 WIFI_HIDL_FEATURE_AWARE := true
 WIFI_HIDL_UNIFIED_SUPPLICANT_SERVICE_RC_ENTRY := true

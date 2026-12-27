@@ -1,3 +1,23 @@
+TARGET_QCOM_SOC := sdm660
+TARGET_QCOM_SOC_FAMILY := sdm660
+TARGET_GRAPHICS := mesa
+TARGET_GRAPHICS_EGL := mesa
+TARGET_GRAPHICS_VULKAN := swiftshader
+TARGET_GRAPHICS_ALLOCATOR_HAL := minigbm-upstream
+TARGET_GRAPHICS_COMPOSER_HAL := drm_hwcomposer
+TARGET_HEALTH_HAL := none
+TARGET_POWER_HAL := none
+TARGET_LIGHT_HAL := none
+TARGET_SENSORS_HAL := none
+TARGET_USB_HAL := qti
+TARGET_USB_GADGET_HAL := qti
+TARGET_USB_INIT_SCRIPT := qti
+TARGET_BLUETOOTH_HAL := none
+TARGET_VIBRATOR_HAL := none
+TARGET_MEMTRACK_HAL := none
+# TARGET_AUDIO_EFFECT_HAL unset: mainline audio defaults to legacy AIDL effect HAL
+# Mainline hybrid: inherit qcom-common (mesa/minigbm/drm_hwcomposer)
+$(call inherit-product, device/mainline/qcom-common/mainline_qcom-common.mk)
 #
 # Copyright (C) 2018 The LineageOS Project
 #
@@ -60,23 +80,11 @@ endif
 
 # Audio
 PRODUCT_PACKAGES += \
-    android.hardware.audio@7.1-impl \
-    android.hardware.audio.effect@7.0-impl \
-    android.hardware.audio.service \
-    android.hardware.soundtrigger@2.3-impl \
-    audio.primary.sdm660 \
     audio.r_submix.default \
     audio.usbv2.default \
-    liba2dpoffload \
     libaudio-resampler \
-    libhdmiedid \
-    libhfp \
-    libsndmonitor \
-    libqcompostprocbundle \
     libqcomvisualizer \
-    libqcomvoiceprocessing \
-    libvolumelistener \
-    sound_trigger.primary.sdm660
+    libqcomvoiceprocessing
 
 # Audio Configs
 PRODUCT_COPY_FILES += \
@@ -100,15 +108,12 @@ PRODUCT_PACKAGES += \
 
 # Bluetooth
 PRODUCT_PACKAGES += \
-    audio.bluetooth.default \
-    android.hardware.bluetooth.audio-impl
 
 # Boot animation
 TARGET_BOOTANIMATION_SIZE := 1080p
 
 # Camera
 PRODUCT_PACKAGES += \
-    android.hardware.camera.provider-service_32.lineage
 
 ifeq ($(BOARD_HAVE_TORCH),true)
   $(call soong_config_set,libcameraservice,ext_lib,//$(COMMON_PATH):libcameraservice_extension.xiaomi_sdm660)
@@ -139,13 +144,6 @@ WITH_DEXPREOPT_DEBUG_INFO := false
 
 # Display
 PRODUCT_PACKAGES += \
-    android.hardware.graphics.composer@2.1-service \
-    android.hardware.graphics.mapper@3.0-impl-qti-display \
-    android.hardware.graphics.mapper@4.0-impl-qti-display \
-    vendor.qti.hardware.memtrack-service \
-    vendor.qti.hardware.display.allocator-service \
-    gralloc.sdm660 \
-    hwcomposer.qcom
 
 # DeviceDoze
 PRODUCT_PACKAGES += \
@@ -209,7 +207,8 @@ PRODUCT_PACKAGES += \
 # IDC
 PRODUCT_COPY_FILES += \
     $(COMMON_PATH)/configs/idc/uinput-fpc.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/uinput-fpc.idc \
-    $(COMMON_PATH)/configs/idc/uinput-goodix.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/uinput-goodix.idc
+    $(COMMON_PATH)/configs/idc/uinput-goodix.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/uinput-goodix.idc \
+    $(COMMON_PATH)/configs/idc/nt36672a-ts.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/nt36672a-ts.idc
 
 # IFAAService
 PRODUCT_PACKAGES += \
@@ -232,7 +231,7 @@ PRODUCT_PACKAGES += \
     init.xiaomi_parts.rc \
     init.uclamp.rc \
     init.verity.rc \
-    ueventd.qcom.rc
+    ueventd.xiaomi.rc
 
 # libion
 $(call soong_config_set_bool,libion,legacy_impl,true)
@@ -273,7 +272,6 @@ PRODUCT_PACKAGES += \
 
 # LiveDisplay native
 PRODUCT_PACKAGES += \
-    vendor.lineage.livedisplay-service.sdm \
     vendor.lineage.livedisplay-service.sysfs
 
 $(call soong_config_set_bool,livedisplay_sdm,enable_dm,false)
@@ -291,7 +289,6 @@ SPAMMY_LOG_TAGS := \
     libsensor-parseRGB \
     libsensor-ssccalapi \
     sensors \
-    vendor.qti.hardware.display.composer-service \
     vendor.xiaomi.sensor.citsensorservice@2.0-service
 
 ifneq ($(TARGET_BUILD_VARIANT),eng)
@@ -312,14 +309,7 @@ PRODUCT_COPY_FILES += \
     $(COMMON_PATH)/configs/media/media_profiles_sdm660_v1.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles_sdm660_v1.xml \
     $(COMMON_PATH)/configs/media/media_profiles_vendor.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles_vendor.xml
 
-# OMX
-PRODUCT_PACKAGES += \
-    libc2dcolorconvert \
-    libOmxCore \
-    libOmxVdec \
-    libOmxVenc \
-    libstagefrighthw
-
+# OMX dropped for mainline gate
 # Overlays
 DEVICE_PACKAGE_OVERLAYS += \
     $(COMMON_PATH)/overlay \
@@ -376,9 +366,6 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.touchscreen.multitouch.jazzhand.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.touchscreen.multitouch.jazzhand.xml \
     frameworks/native/data/etc/android.hardware.usb.accessory.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.accessory.xml \
     frameworks/native/data/etc/android.hardware.usb.host.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.host.xml \
-    frameworks/native/data/etc/android.hardware.vulkan.level-0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.level.xml \
-    frameworks/native/data/etc/android.hardware.vulkan.version-1_1.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.version.xml \
-    frameworks/native/data/etc/android.hardware.vulkan.compute-0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.compute.xml \
     frameworks/native/data/etc/android.hardware.wifi.direct.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.direct.xml \
     frameworks/native/data/etc/android.hardware.wifi.passpoint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.passpoint.xml \
     frameworks/native/data/etc/android.hardware.wifi.rtt.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.rtt.xml \
@@ -387,7 +374,6 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.ipsec_tunnel_migration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.ipsec_tunnel_migration.xml \
     frameworks/native/data/etc/android.software.midi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.midi.xml \
     frameworks/native/data/etc/android.software.verified_boot.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.verified_boot.xml \
-    frameworks/native/data/etc/android.software.vulkan.deqp.level-2024-03-01.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.vulkan.deqp.level.xml \
     frameworks/native/data/etc/android.software.webview.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.webview.xml \
     frameworks/native/data/etc/android.hardware.opengles.aep.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.opengles.aep.xml \
     frameworks/native/data/etc/android.software.opengles.deqp.level-2024-03-01.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.opengles.deqp.level.xml
@@ -452,7 +438,6 @@ PRODUCT_BOOT_JARS += \
 # Seccomp policy
 PRODUCT_COPY_FILES += \
     $(COMMON_PATH)/seccomp/mediacodec-seccomp.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/mediacodec.policy \
-    $(COMMON_PATH)/seccomp/mediaswcodec-seccomp.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/mediaswcodec.policy \
     $(COMMON_PATH)/seccomp/codec2.vendor.ext.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/codec2.vendor.ext.policy
 
 # Sensors
@@ -482,8 +467,6 @@ PRODUCT_SYSTEM_SERVER_COMPILER_FILTER := speed-profile
 
 # Tetheroffload
 PRODUCT_PACKAGES += \
-    ipacm \
-    IPACM_cfg.xml
 
 # Thermal
 PRODUCT_PACKAGES += \
@@ -516,11 +499,9 @@ $(call inherit-product, vendor/qcom/opensource/vibrator/vibrator-vendor-product.
 # WiFi
 PRODUCT_PACKAGES += \
     android.hardware.wifi-service \
-    hostapd \
     hostapd_cli \
     libwifi-hal-qcom \
     libwpa_client \
-    wpa_supplicant \
     wpa_supplicant.conf
 
 # WiFi Configs
@@ -537,7 +518,15 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     firmware_WCNSS_qcom_cfg.ini_symlink
 
-# DeviceSettings
-PRODUCT_PACKAGES += \
-    DeviceSettings
+# DeviceSettings dropped for mainline gate: its BootReceiver unconditionally
+# starts DiracService (START_STICKY, no error handling), but the Dirac effect
+# library is 32-bit only and cannot load in the 64-bit legacy effect HAL, so
+# the app crash-loops with "Device Settings keep stopping". Its remaining
+# features write CAF sysfs nodes that do not exist on the mainline kernel.
 
+
+# Mainline GPU zap firmware (squashed from stock split image)
+PRODUCT_COPY_FILES += \
+    device/xiaomi/sdm660-common/prebuilt/a512_zap.mbn:$(TARGET_COPY_OUT_ODM)/firmware/qcom/sdm660/xiaomi/lavender/a512_zap.mbn
+
+$(call soong_config_set,rmnetctl,old_rmnet_data,false)
