@@ -718,7 +718,6 @@ system_ext/lib64/libqmi_encdec_system.so|f64d9adf573269f7de97782e5965162bea976ef
 
 # QMI - from Zebra/helios/helios:14/14-23-05.00-UG-U05-STD-HEL-04/5:user/release-keys
 vendor/bin/irsc_util|7956c7693d011682628c5d09a5385964872e1931
-vendor/bin/pd-mapper|618950d514e8547df5696727a7adc2d602d7cf85
 vendor/etc/seccomp_policy/qti-systemd.policy|62101e12224a939150b35815110b73add965d0b3
 vendor/lib/libdiag.so|692bc966dfd91498a2ccbfbb11152bba05e44c4e
 vendor/lib/libdsutils.so|93b4946d86aa5bc8345c46420290a953a00851e6
@@ -1102,6 +1101,4 @@ vendor/lib64/libtime_genoff.so|1c2de2c94be03bba76cfcf56637037e680d1785d
 vendor/bin/time_daemon|22bc64c60ba3c60ae91b1dbd68eed75eff6e12e3
 vendor/etc/init/init.time_daemon.rc|b253ca2a498757e14e1d7a051bf504ae09218f51
 
-# Wifi - from Honeywell/hon660/hon660:12/94.00.03/0037:user/release-keys
-vendor/bin/cnss-daemon|60f5ddae32675b6f4587f5fc07c1cf0d23fa8611
 
