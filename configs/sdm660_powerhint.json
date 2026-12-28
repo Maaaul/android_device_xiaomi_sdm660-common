@@ -43,7 +43,9 @@
         "160000000",
         "266000000",
         "370000000",
-        "465000000"
+        "465000000",
+        "588000000",
+        "647000000"
       ],
       "DefaultIndex": 0,
       "ResetOnInit": true
@@ -52,6 +54,7 @@
       "Name": "GPUMaxFreq",
       "Path": "/sys/class/devfreq/5000000.gpu/max_freq",
       "Values": [
+        "647000000",
         "465000000",
         "370000000"
       ],
@@ -100,13 +103,13 @@
       "PowerHint": "LAUNCH",
       "Node": "GPUMinFreq",
       "Duration": 6000,
-      "Value": "465000000"
+      "Value": "588000000"
     },
     {
       "PowerHint": "EXPENSIVE_RENDERING",
       "Node": "GPUMinFreq",
       "Duration": 0,
-      "Value": "465000000"
+      "Value": "588000000"
     },
     {
       "PowerHint": "SUSTAINED_PERFORMANCE",

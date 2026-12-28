@@ -116,7 +116,7 @@ DEVICE_MATRIX_FILE += hardware/qcom-caf/common/compatibility_matrix.xml
 HWUI_COMPILE_FOR_PERF := true
 
 # Kernel
-BOARD_KERNEL_CMDLINE := androidboot.hardware=qcom androidboot.configfs=true androidboot.usbcontroller=a800000.usb androidboot.selinux=permissive loglevel=3 firmware_class.path=/vendor/firmware/,/odm/firmware/qcom/sdm660/xiaomi/lavender/
+BOARD_KERNEL_CMDLINE := androidboot.hardware=qcom androidboot.configfs=true androidboot.usbcontroller=a800000.usb androidboot.selinux=permissive loglevel=3 msm.prefer_mdp5=false firmware_class.path=/vendor/firmware/,/odm/firmware/qcom/sdm660/xiaomi/lavender/
 BOARD_KERNEL_CMDLINE += loop.max_part=7
 BOARD_KERNEL_CMDLINE += printk.devkmsg=on
 BOARD_KERNEL_CMDLINE += usbcore.autosuspend=7
